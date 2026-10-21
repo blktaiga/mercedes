@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Mercedes Hero</title>
+</head>
+<body class="bg-black text-white">
+  <header class="fixed inset-x-0 top-0 z-50 bg-black/95">
+    <nav class="mx-auto flex h-16 sm:h-20 lg:h-28 max-w-[1680px] items-center justify-between px-5 sm:px-10 lg:px-32">
+      <button class="text-3xl leading-none text-white" aria-label="Ouvrir le menu">
+        ☰
+      </button>
+
+      <a href="#" class="absolute left-1/2 -translate-x-1/2" aria-label="Mercedes-Benz">
+        <div class="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-4 border-white text-2xl sm:text-3xl font-light">
+          ☆
+        </div>
+      </a>
+
+      <div class="flex items-center gap-4 sm:gap-8">
+        <button class="text-2xl sm:text-3xl" aria-label="Favoris">♥</button>
+        <a href="#" class="hidden sm:flex items-center gap-3 text-lg font-semibold tracking-wide">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-600 text-white">👤</span>
+          Connexion
+        </a>
+        <a href="#" class="sm:hidden flex h-9 w-9 items-center justify-center rounded-full bg-neutral-600" aria-label="Connexion">👤</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative min-h-screen overflow-hidden pt-16 sm:pt-20 lg:pt-28">
+      <img
+        src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=2400&q=80"
+        alt="Mercedes en ville"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-black/15"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+
+      <div class="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-7rem)] max-w-[1680px] items-center px-6 sm:px-10 lg:px-32">
+        <div class="max-w-4xl pt-10 sm:pt-0">
+          <h1 class="font-serif text-5xl leading-tight sm:text-6xl md:text-7xl lg:text-8xl">
+            Nouvelle Classe C<br />
+            100% électrique.
+          </h1>
+
+          <div class="mt-8 flex flex-col gap-4 sm:mt-10 sm:flex-row">
+            <a href="#" class="inline-flex min-h-16 items-center justify-center border border-white/40 bg-black/30 px-8 text-lg font-bold transition hover:bg-white hover:text-black sm:min-w-64">
+              En savoir plus
+            </a>
+            <a href="#" class="inline-flex min-h-16 items-center justify-center bg-sky-600 px-8 text-lg font-bold transition hover:bg-sky-500 sm:min-w-80">
+              Revivez la présentation*
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <button class="fixed bottom-5 right-5 z-50 h-16 w-16 sm:h-24 sm:w-24 overflow-hidden rounded-full border-4 border-white bg-white shadow-2xl" aria-label="Ouvrir le chat">
+        <img
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80"
+          alt="Conseillère"
+          class="h-full w-full object-cover"
+        />
+        <span class="absolute bottom-1 right-1 h-4 w-4 sm:h-6 sm:w-6 rounded-full border-2 border-white bg-green-500"></span>
+      </button>
+    </section>
+  </main>
+</body>
+</html>
