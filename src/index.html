@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Découvrez l'univers du bois de oud et de ses senteurs.">
+  <title>Maison Oud — Bois & senteurs</title>
+
+  <style>
+    :root {
+      --green: #102d25;
+      --dark: #091d18;
+      --gold: #d2b47a;
+      --cream: #f6f3eb;
+      --muted: #637068;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--green);
+      background: var(--cream);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    img { display: block; width: 100%; object-fit: cover; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; }
+    p { line-height: 1.8; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+
+    .container { width: min(1200px, 90%); margin-inline: auto; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+      color: white;
+      border-bottom: 1px solid #ffffff26;
+    }
+
+    .navigation {
+      min-height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo { font-family: Georgia, serif; font-size: 26px; letter-spacing: 2px; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 30px; align-items: center; font-size: 14px; }
+    .nav-links a:hover { color: var(--gold); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid #ffffff55;
+      color: white;
+      background: transparent;
+      padding: 10px 14px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 780px;
+      min-height: 95svh;
+      display: flex;
+      align-items: center;
+      color: white;
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .hero-photo { position: absolute; inset: 0; height: 100%; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #091d18ed, #091d1890 65%, #091d1830);
+    }
+
+    .hero-content { position: relative; z-index: 1; padding-block: 180px 110px; }
+    .hero h1 {
+      max-width: 830px;
+      font-size: clamp(48px, 6.5vw, 90px);
+      line-height: 1.06;
+      margin-block: 25px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 em { color: var(--gold); font-weight: 400; }
+    .hero-description { max-width: 510px; color: #e1e6df; }
+    .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 52px;
+      padding: 15px 25px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: bold;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: #e3ca9c; transform: translateY(-2px); }
+    .button-outline { background: transparent; border: 1px solid #ffffff60; color: white; }
+    .button-outline:hover { background: #ffffff15; }
+
+    .intro-strip {
+      padding: 25px 0;
+      background: var(--green);
+      color: #eee8db;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+    .intro-strip .container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    section.content { padding-block: 100px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-image { position: relative; }
+    .about-image img { height: 510px; }
+    .image-label {
+      position: absolute;
+      right: -20px;
+      bottom: 25px;
+      background: var(--green);
+      color: var(--gold);
+      padding: 24px;
+      font-family: Georgia, serif;
+      font-size: 24px;
+    }
+
+    h2 { font-size: clamp(35px, 4vw, 54px); line-height: 1.15; margin-bottom: 25px; }
+    .about-copy p:not(.eyebrow) { color: var(--muted); }
+    .text-link {
+      display: inline-block;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--gold);
+      font-size: 14px;
+    }
+
+    .collections { background: #eae8df; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .section-heading h2 { margin-bottom: 0; }
+    .section-heading > p { max-width: 330px; color: var(--muted); margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+    .card { background: var(--cream); }
+    .card-image { overflow: hidden; }
+    .card img { height: 280px; transition: transform .4s; }
+    .card:hover img { transform: scale(1.04); }
+    .card-body { padding: 28px; }
+    .card-number { font-size: 11px; letter-spacing: 2px; color: #87734f; }
+    .card h3 { font-size: 29px; margin-block: 16px; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .contact { background: var(--green); color: white; text-align: center; }
+    .contact p:not(.eyebrow) { max-width: 580px; margin-inline: auto; color: #d0dbd4; }
+    .contact .button { margin-top: 15px; }
+
+    footer { padding: 35px 0; background: var(--dark); color: #aebdb4; }
+    .footer-content { display: flex; justify-content: space-between; gap: 25px; align-items: center; }
+    footer p { font-size: 12px; margin: 0; }
+
+    dialog {
+      width: min(480px, 90%);
+      border: 0;
+      padding: 35px;
+      background: var(--cream);
+      color: var(--green);
+    }
+    dialog::backdrop { background: #0009; }
+    dialog h2 { font-size: 30px; }
+    dialog .close {
+      display: block;
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      padding: 8px;
+      font-size: 22px;
+    }
+
+    @media (max-width: 800px) {
+      .navigation { min-height: 78px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background: var(--green);
+        padding: 30px 5%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links.open { display: flex; }
+      .hero-content { padding-block: 145px 80px; }
+      .hero h1 { letter-spacing: -1px; }
+      .about-grid { grid-template-columns: 1fr; gap: 45px; }
+      .about-image img { height: 360px; }
+      .image-label { right: 0; }
+      section.content { padding-block: 65px; }
+      .section-heading { display: block; }
+      .section-heading > p { margin-top: 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .card img { height: 300px; }
+      .footer-content { flex-direction: column; align-items: start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    .contact-oud {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 110px;
+  background: #10251e;
+  color: #fff;
+  text-align: center;
+}
+
+/* Remplace le chemin si tu souhaites utiliser une autre photo. */
+.contact-oud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("./assets/images/arton795.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Voile sombre pour assurer la lisibilité. */
+.contact-oud::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(6, 22, 17, 0.94),
+    rgba(10, 30, 23, 0.86),
+    rgba(6, 22, 17, 0.94)
+  );
+}
+
+.contact-oud-content {
+  max-width: 1080px;
+}
+
+.contact-oud .eyebrow {
+  margin-bottom: 24px;
+  color: #e4c58d;
+}
+
+.contact-oud h2 {
+  margin-bottom: 28px;
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 1.12;
+}
+
+.contact-oud h2 em {
+  color: #e4c58d;
+  font-weight: 400;
+}
+
+.contact-oud .contact-intro {
+  max-width: 720px;
+  margin-inline: auto;
+  color: #e5e9e4;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  margin-block: 50px;
+  padding-block: 35px;
+  border-top: 1px solid rgba(228, 197, 141, 0.3);
+  border-bottom: 1px solid rgba(228, 197, 141, 0.3);
+  text-align: left;
+}
+
+.contact-step {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #e4c58d;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.contact-details h3 {
+  margin-bottom: 12px;
+  color: #fff;
+  font-size: 27px;
+}
+
+.contact-oud .contact-details p {
+  margin: 0;
+  color: #dce3dc;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.contact-oud .contact-invitation {
+  max-width: 620px;
+  margin-inline: auto;
+  color: #e5e9e4;
+}
+
+.contact-oud .button {
+  margin-top: 14px;
+  min-height: 58px;
+  padding: 18px 30px;
+  border: 1px solid #e4c58d;
+  background: #e4c58d;
+  color: #10251e;
+  white-space: normal;
+}
+
+.contact-oud .button:hover {
+  background: #f0d7ad;
+  border-color: #f0d7ad;
+}
+
+@media (max-width: 700px) {
+  .contact-oud {
+    padding-block: 70px;
+  }
+
+  .contact-details {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-block: 35px;
+  }
+
+  .contact-oud .contact-intro {
+    font-size: 16px;
+  }
+
+  .contact-oud .button {
+    width: 100%;
+  }
+}
+
+.oud-strip {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0;
+  border-block: 1px solid rgba(210, 180, 122, 0.3);
+  background: #102d25;
+  color: #f6f3eb;
+}
+
+/* Les textes disparaissent doucement sur les bords. */
+.oud-strip::before,
+.oud-strip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 65px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.oud-strip::before {
+  left: 0;
+  background: linear-gradient(to right, #102d25, transparent);
+}
+
+.oud-strip::after {
+  right: 0;
+  width: 100px;
+  background: linear-gradient(to left, #102d25 35%, transparent);
+}
+
+.oud-strip-track {
+  display: flex;
+  width: max-content;
+  animation: oud-scroll 35s linear infinite;
+}
+
+.oud-strip-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: 48px;
+  min-width: 100vw;
+  padding-inline: 24px;
+}
+
+.oud-strip-group > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.oud-strip-group small {
+  color: #d2b47a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.oud-strip-group i {
+  color: #d2b47a;
+  font-size: 16px;
+  font-style: normal;
+}
+
+.oud-strip:hover .oud-strip-track,
+.oud-strip:focus-within .oud-strip-track,
+.oud-strip.is-paused .oud-strip-track {
+  animation-play-state: paused;
+}
+
+.oud-strip-toggle {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d2b47a80;
+  border-radius: 50%;
+  background: #102d25;
+  color: #e4c58d;
+  cursor: pointer;
+}
+
+.oud-strip-toggle:focus-visible {
+  outline: 2px solid #e4c58d;
+  outline-offset: 4px;
+}
+
+.oud-strip-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes oud-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (max-width: 600px) {
+  .oud-strip { padding-block: 23px; }
+  .oud-strip-group { gap: 30px; }
+  .oud-strip-group > span {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oud-strip-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .oud-strip-group {
+    min-width: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-inline: 24px;
+  }
+
+  .oud-strip-group + .oud-strip-group,
+  .oud-strip-group i,
+  .oud-strip-toggle,
+  .oud-strip::before,
+  .oud-strip::after {
+    display: none;
+  }
+}
+
+.oud-guide {
+  padding: 100px 0;
+  background: #f6f3eb;
+  color: #102d25;
+}
+
+.oud-guide-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(35px, 6vw, 85px);
+  align-items: start;
+}
+
+.oud-guide-visual {
+  position: relative;
+  min-height: 620px;
+  margin: 0;
+  overflow: hidden;
+  background: #102d25;
+}
+
+.oud-guide-visual > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oud-guide-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 24, 18, 0.95),
+    rgba(6, 24, 18, 0.1) 75%
+  );
+}
+
+.oud-guide-visual figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: 36px;
+  color: #fff;
+}
+
+.oud-guide-visual figcaption > span {
+  color: #e4c58d;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.oud-guide-visual figcaption p {
+  margin: 18px 0 0;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.25;
+}
+
+.oud-guide-copy .eyebrow {
+  color: #78613a;
+}
+
+.oud-guide-copy h2 {
+  margin-bottom: 22px;
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.13;
+}
+
+.oud-guide-copy h2 em {
+  color: #78613a;
+  font-weight: 400;
+}
+
+.oud-guide-lead {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.oud-guide-description {
+  color: #58665e;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.oud-guide-questions {
+  margin-top: 30px;
+  border-top: 1px solid #102d2526;
+}
+
+.oud-guide-questions details {
+  border-bottom: 1px solid #102d2526;
+}
+
+.oud-guide-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.oud-guide-questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.oud-guide-questions summary > span:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.oud-guide-questions summary small {
+  color: #78613a;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.oud-guide-plus {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #102d2533;
+  border-radius: 50%;
+  font-size: 21px;
+  font-weight: 400;
+  transition: transform 0.2s;
+}
+
+.oud-guide-questions details[open] .oud-guide-plus {
+  transform: rotate(45deg);
+}
+
+.oud-guide-questions summary:focus-visible {
+  outline: 2px solid #78613a;
+  outline-offset: 4px;
+}
+
+.oud-guide-answer {
+  padding: 0 0 22px 32px;
+}
+
+.oud-guide-answer p {
+  margin: 0;
+  color: #58665e;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.oud-guide-answer .oud-guide-note {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid #b69a65;
+  font-size: 13px;
+}
+
+.oud-guide-bottom {
+  padding-top: 25px;
+}
+
+.oud-guide-bottom p {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .oud-guide {
+    padding: 65px 0;
+  }
+
+  .oud-guide-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .oud-guide-visual {
+    min-height: 360px;
+  }
+
+  .oud-guide-visual figcaption {
+    padding: 26px;
+  }
+
+  .oud-guide-answer {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oud-guide-plus {
+    transition: none;
+  }
+}
+
+.floating-contact {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 54px;
+  padding: 14px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.floating-contact svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.floating-email {
+  left: calc(22px + env(safe-area-inset-left, 0px));
+  background: #e4c58d;
+  color: #10251e;
+}
+
+.floating-whatsapp {
+  right: calc(22px + env(safe-area-inset-right, 0px));
+  background: #176b45;
+  color: #fff;
+}
+
+.floating-email:hover {
+  background: #f0d7ad;
+  transform: translateY(-3px);
+}
+
+.floating-whatsapp:hover {
+  background: #125637;
+  transform: translateY(-3px);
+}
+
+.floating-contact:focus-visible {
+  outline: 3px solid #b69a65;
+  outline-offset: 5px;
+}
+
+/* Permet de lire le bas du site sans être masqué par les boutons. */
+body {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 600px) {
+  .floating-contact {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    min-height: 48px;
+    padding: 12px 16px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .floating-email {
+    left: calc(12px + env(safe-area-inset-left, 0px));
+  }
+
+  .floating-whatsapp {
+    right: calc(12px + env(safe-area-inset-right, 0px));
+  }
+
+  .floating-contact svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact {
+    transition: none;
+  }
+
+  .floating-contact:hover {
+    transform: none;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container navigation" aria-label="Navigation principale">
+      <a class="logo" href="#accueil" aria-label="Maison Oud, accueil">
+        MAISON <span>OUD.</span>
+      </a>
+
+      <button class="menu-toggle" aria-expanded="false"
+              aria-controls="navigation-links" aria-label="Ouvrir le menu">
+        ☰
+      </button>
+
+      <div class="nav-links" id="navigation-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#maison">Notre maison</a>
+        <a href="#collections">L’univers du oud</a>
+        <a href="#contact">Contact ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <img class="hero-photo"
+           src="./assets/images/oud.jpg"
+           alt="Lumière traversant une forêt"
+           fetchpriority="high">
+
+      <div class="container hero-content">
+        <p class="eyebrow">Bois · Senteurs · Émotions</p>
+        <h1>Une matière rare.<br>Une empreinte <em>unique.</em></h1>
+        <p class="hero-description">
+          Entrez dans l’univers du oud, entre profondeur du bois,
+          richesse des senteurs et plaisir de la découverte Nous nous engageons à fournir des produits locaux d'excellence, alliant qualité et durabilité, afin de répondre aux besoins des consommateurs au cœur du commerce et de l'innovation asiatiques..
+        </p>
+        <div class="actions">
+          <a class="button" href="#collections">Explorer l’univers du oud ↗</a>
+          <a class="button button-outline" href="#maison">Découvrir la maison</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="oud-strip" aria-label="Nos univers">
+  <!-- Texte accessible, sans répétition. -->
+  <span class="oud-strip-accessible">
+    Bois de oud, huiles et senteurs, encens et rituels.
+  </span>
+
+  <div class="oud-strip-track" aria-hidden="true">
+    <div class="oud-strip-group">
+      <span><small>01</small> Bois de oud</span>
+      <i>✦</i>
+      <span><small>02</small> Huiles & senteurs</span>
+      <i>✦</i>
+      <span><small>03</small> Encens & rituels</span>
+      <i>✦</i>
+    </div>
+
+    <!-- Copie nécessaire pour un défilement sans coupure. -->
+    <div class="oud-strip-group">
+      <span><small>01</small> Bois de oud</span>
+      <i>✦</i>
+      <span><small>02</small> Huiles & senteurs</span>
+      <i>✦</i>
+      <span><small>03</small> Encens & rituels</span>
+      <i>✦</i>
+    </div>
+  </div>
+
+  <button
+    class="oud-strip-toggle"
+    type="button"
+    aria-label="Mettre le défilement en pause"
+    aria-pressed="false"
+  >Ⅱ</button>
+</div>
+
+    <section class="content" id="maison">
+  <div class="container about-grid">
+    <div class="about-image">
+      <!-- Utilise ici une photo de toi. -->
+      <img
+        src="./assets/images/images.jfif"
+        alt="Portrait de Michel Marot"
+        loading="lazy"
+      >
+
+      <div class="image-label">
+        <strong style="display: block; margin-bottom: 8px;">
+          MICHEL MAROT
+        </strong>
+        Une rencontre autour du oud.
+      </div>
+    </div>
+
+    <div class="about-copy">
+      <p class="eyebrow">Faisons connaissance</p>
+
+      <h2>Je suis Michel Marot.<br>Parlons de votre oud.</h2>
+
+      <p>
+        Choisir un bois de oud, c’est avant tout trouver une senteur
+        qui vous touche. Une note profonde, une douceur boisée,
+        un parfum qui donne envie de prolonger l’instant.
+      </p>
+
+      <p>
+        Mon approche commence par vous : ce que vous aimez,
+        ce que vous recherchez et la place que vous souhaitez
+        donner au oud dans votre quotidien. Je privilégie
+        l’échange et des explications claires pour vous aider
+        à faire un choix qui vous ressemble.
+      </p>
+
+      <p>
+        Vous découvrez le oud ou vous avez déjà des préférences ?
+        Parlez-moi de vos envies. Prenons le temps de les explorer ensemble.
+      </p>
+
+      <a class="text-link" href="#contact">
+        Échanger avec moi →
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="oud-guide" id="comprendre-le-oud"
+         aria-labelledby="oud-guide-title">
+  <div class="container oud-guide-layout">
+
+    <figure class="oud-guide-visual">
+      <!-- Utilise de préférence une vraie photo de bois de oud. -->
+      <img
+        src="./assets/images/arton795.jpg"
+        alt="Illustration de l’univers du oud"
+        loading="lazy"
+      >
+      <figcaption>
+        <span>COMPRENDRE LE OUD</span>
+        <p>Du bois à la senteur,<br>une matière à découvrir.</p>
+      </figcaption>
+    </figure>
+
+    <div class="oud-guide-copy">
+      <p class="eyebrow">L’essentiel, simplement</p>
+
+      <h2 id="oud-guide-title">
+        Le bois de oud,<br>
+        <em>à quoi sert-il ?</em>
+      </h2>
+
+      <p class="oud-guide-lead">
+        Derrière ce nom se cache une matière boisée et parfumée,
+        appréciée pour créer des encens et des parfums.
+      </p>
+
+      <p class="oud-guide-description">
+        Le oud, aussi appelé bois d’agar, est un bois imprégné
+        de résine aromatique produit par certains arbres,
+        notamment du genre Aquilaria. C’est cette matière
+        résineuse qui lui donne son intérêt olfactif.
+      </p>
+
+      <div class="oud-guide-questions">
+        <details open>
+          <summary>
+            <span><small>01</small> Parfumer un espace</span>
+            <span class="oud-guide-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="oud-guide-answer">
+            <p>
+              Sous forme de copeaux ou d’encens, le oud s’utilise
+              avec un équipement adapté pour diffuser sa senteur.
+              Il permet de donner une identité olfactive à une pièce
+              et d’accompagner un moment d’accueil ou de contemplation.
+            </p>
+            <p class="oud-guide-note">
+              Respectez les consignes du produit, aérez la pièce
+              et ne laissez jamais un encens allumé sans surveillance.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span><small>02</small> Composer un parfum</span>
+            <span class="oud-guide-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="oud-guide-answer">
+            <p>
+              L’huile extraite du bois d’agar peut entrer dans
+              la composition de parfums. Le oud y contribue à
+              une signature boisée, associée à d’autres notes
+              selon la création.
+            </p>
+            <p class="oud-guide-note">
+              Un parfum « au oud » ne contient pas nécessairement
+              de l’huile naturelle de oud. Vérifiez sa description
+              et choisissez une formule prévue pour la peau.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span><small>03</small> Choisir selon votre envie</span>
+            <span class="oud-guide-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="oud-guide-answer">
+            <p>
+              Pour découvrir la matière, intéressez-vous au bois.
+              Pour porter une senteur, explorez les parfums.
+              Pour parfumer votre intérieur, regardez les encens.
+              Le bon point de départ reste votre usage,
+              vos préférences et votre budget.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="oud-guide-bottom">
+        <p>Vous découvrez le oud ? Commençons par vos goûts.</p>
+        <a class="text-link" href="#contact">
+          Demander conseil à Michel →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+   <section class="content collections" id="collections">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Trouvez votre expression du oud</p>
+        <h2>Une senteur à porter.<br>Une atmosphère à créer.</h2>
+      </div>
+
+      <p>
+        Bois, parfums ou encens : chaque forme répond à une envie.
+        Découvrez celle qui correspond à votre manière de vivre le oud.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-image">
+          <img
+            src="./assets/images/arton795.jpg"
+            alt="Illustration de l’univers du bois de oud"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="card-body">
+          <span class="card-number">01 / DÉCOUVRIR LA MATIÈRE</span>
+          <h3>Bois de oud</h3>
+
+          <p>
+            Le bois de oud est le point de départ de cet univers
+            parfumé. Utilisé en fumigation avec un matériel adapté,
+            il permet d’explorer les nuances du bois et de parfumer
+            un espace.
+          </p>
+
+          <p>
+            <strong>Pour quelle envie ?</strong><br>
+            Découvrir le oud sous sa forme boisée et faire de sa
+            dégustation olfactive un moment à part entière.
+          </p>
+
+          <a class="text-link" href="#contact">
+            Parlons du bois qui vous correspond →
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <img
+            src="./assets/images/images.jpg"
+            alt="Flacon illustrant les huiles et parfums au oud"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="card-body">
+          <span class="card-number">02 / AFFIRMER VOTRE STYLE</span>
+          <h3>Huiles & parfums</h3>
+
+          <p>
+            En parfumerie, le oud apporte une dimension boisée
+            aux compositions. Associé à d’autres notes, il peut
+            prendre une expression douce, épicée ou plus intense.
+          </p>
+
+          <p>
+            <strong>Pour quelle envie ?</strong><br>
+            Trouver une signature olfactive à porter, selon vos
+            goûts et les occasions. Pour la peau, choisissez
+            uniquement une formule prévue pour cet usage.
+          </p>
+
+          <a class="text-link" href="#contact">
+            Décrivons votre parfum idéal →
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <!-- Remplace cette photo par une image de ton encens. -->
+          <img
+            src="./assets/images/encens-stick-bois-de-oud.jpg"
+            alt="Illustration de l’univers des senteurs d’intérieur"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="card-body">
+          <span class="card-number">03 / PARFUMER VOTRE INTÉRIEUR</span>
+          <h3>Encens & ambiance</h3>
+
+          <p>
+            L’encens permet de donner une identité parfumée à
+            une pièce. Il accompagne un moment pour soi ou
+            l’accueil de vos invités, avec une senteur choisie
+            pour l’atmosphère que vous souhaitez créer.
+          </p>
+
+          <p>
+            <strong>Pour quelle envie ?</strong><br>
+            Apporter une touche olfactive à votre intérieur.
+            Utilisez un support adapté et aérez la pièce
+            pendant et après l’utilisation.
+          </p>
+
+          <a class="text-link" href="#contact">
+            Imaginons votre ambiance →
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="content contact contact-oud" id="contact">
+  <div class="container contact-oud-content">
+    <p class="eyebrow">Un échange personnel avec Michel Marot</p>
+
+    <h2>
+      Le bon choix commence<br>
+      par <em>vos envies.</em>
+    </h2>
+
+    <p class="contact-intro">
+      Un parfum à porter, un intérieur à parfumer ou un cadeau à offrir :
+      votre recherche mérite mieux qu’un choix au hasard.
+      Parlons de ce que vous aimez pour trouver une direction
+      qui vous ressemble.
+    </p>
+
+    <div class="contact-details">
+      <div>
+        <span class="contact-step">01</span>
+        <h3>Vos préférences</h3>
+        <p>
+          Doux, boisé, épicé ou intense : décrivez les senteurs
+          que vous appréciez, même si vous découvrez le oud.
+        </p>
+      </div>
+
+      <div>
+        <span class="contact-step">02</span>
+        <h3>Votre usage</h3>
+        <p>
+          Pour vous, pour offrir ou pour votre intérieur :
+          précisez l’occasion afin de mieux orienter votre recherche.
+        </p>
+      </div>
+
+      <div>
+        <span class="contact-step">03</span>
+        <h3>Votre budget</h3>
+        <p>
+          Indiquez la fourchette qui vous convient. Nous pourrons
+          discuter des possibilités en gardant ce repère à l’esprit.
+        </p>
+      </div>
+    </div>
+
+    <p class="contact-invitation">
+      Vous ne savez pas encore quoi choisir ?
+      Commencez simplement par me dire ce que vous recherchez.
+    </p>
+
+    <button class="button" id="contact-button">
+      Parler de mon projet avec Michel ↗
+    </button>
+  </div>
+</section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <a class="logo" href="#accueil">MAISON <span>OUD.</span></a>
+      <p>Maquette de démonstration · Photos d’illustration · Sans affiliation à Joudah Group.</p>
+    </div>
+  </footer>
+
+  <dialog id="contact-dialog" aria-labelledby="dialog-title">
+    <button class="close" aria-label="Fermer">×</button>
+    <h2 id="dialog-title">Contact Michel Marot</h2>
+    <p>
+      <a href="">+12268281762</a>
+    </p>
+  </dialog>
+
+  <!-- E-mail : en bas à gauche -->
+<a
+  class="floating-contact floating-email"
+  href="mailto:michelmarot783?subject=Informations%20sur%20le%20oud"
+  aria-label="Contacter Michel par e-mail"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="1.7" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2"/>
+    <path d="m3 6 9 7 9-7"/>
+  </svg>
+  <span>E-mail</span>
+</a>
+
+<!-- WhatsApp : en bas à droite -->
+<a
+  class="floating-contact floating-whatsapp"
+  href="https://wa.me/12268281762?text=Bonjour%20Michel%2C%20je%20souhaite%20des%20informations%20sur%20le%20oud."
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contacter Michel sur WhatsApp"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="1.7" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/>
+    <path d="M8 8c0 4 4 8 8 8l1-3-3-1-1 1-2-2 1-1-1-3-3 1Z"/>
+  </svg>
+  <span>WhatsApp</span>
+</a>
+
+  <script>
+    const toggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+
+    function closeMenu() {
+      navigation.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Ouvrir le menu");
+    }
+
+    toggle.addEventListener("click", () => {
+      const opened = navigation.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(opened));
+      toggle.setAttribute(
+        "aria-label",
+        opened ? "Fermer le menu" : "Ouvrir le menu"
+      );
+    });
+
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && navigation.classList.contains("open")) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    const dialog = document.querySelector("#contact-dialog");
+    document.querySelector("#contact-button").addEventListener("click", () => {
+      dialog.showModal();
+    });
+    dialog.querySelector(".close").addEventListener("click", () => {
+      dialog.close();
+    });
+  </script>
+
+  <script>
+  const oudStrip = document.querySelector(".oud-strip");
+  const oudPause = oudStrip.querySelector(".oud-strip-toggle");
+
+  oudPause.addEventListener("click", () => {
+    const paused = oudStrip.classList.toggle("is-paused");
+
+    oudPause.setAttribute("aria-pressed", String(paused));
+    oudPause.setAttribute(
+      "aria-label",
+      paused ? "Reprendre le défilement" : "Mettre le défilement en pause"
+    );
+    oudPause.textContent = paused ? "▶" : "Ⅱ";
+  });
+</script>
+</body>
+</html>
